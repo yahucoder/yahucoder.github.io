@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yahucoder — Arimi Kolawole Momodu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --border: #1e2230;
+    --accent: #00e5a0;
+    --accent2: #0ea5e9;
+    --accent3: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --dim: #1a1e2a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .avatar-wrap {
+    position: relative;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--bg);
+    position: relative;
+    z-index: 1;
+  }
+
+  .avatar-ring {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    opacity: 0.4;
+    animation: pulse 3s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.1; transform: scale(1.08); }
+  }
+
+  .header-info h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .handle {
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+    margin-top: 2px;
+  }
+
+  .bio {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 500px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .meta-item span { color: var(--text); }
+
+  /* ── Stats bar ── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .stat {
+    background: var(--surface);
+    padding: 16px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .stat:hover { background: var(--dim); }
+
+  .stat-num {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Fraunces', serif;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── Section headings ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .section-head .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── Grid layout ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .main-col { display: flex; flex-direction: column; gap: 28px; }
+  .side-col { display: flex; flex-direction: column; gap: 24px; }
+
+  /* ── Skill Matrix ── */
+  .skill-matrix {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .skill-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .skill-name {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+
+  .skill-pct {
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  .bar-bg {
+    height: 3px;
+    background: var(--dim);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform-origin: left;
+    animation: growBar 1s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes growBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* ── Pinned Repos ── */
+  .repos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .repo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .repo-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .repo-name {
+    color: var(--accent2);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .repo-name::before {
+    content: '⬡';
+    font-size: 10px;
+    color: var(--accent);
+  }
+
+  .repo-desc {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+
+  .repo-meta {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .lang-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .repo-lang {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .repo-stars {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ── Activity Graph ── */
+  .activity {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .contrib-grid {
+    display: grid;
+    grid-template-columns: repeat(52, 1fr);
+    gap: 2px;
+    margin-top: 12px;
+  }
+
+  .contrib-week { display: grid; grid-template-rows: repeat(7, 1fr); gap: 2px; }
+
+  .contrib-day {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background: var(--dim);
+    transition: transform 0.1s;
+  }
+
+  .contrib-day:hover { transform: scale(1.4); }
+  .contrib-day.l1 { background: rgba(0,229,160,0.2); }
+  .contrib-day.l2 { background: rgba(0,229,160,0.45); }
+  .contrib-day.l3 { background: rgba(0,229,160,0.7); }
+  .contrib-day.l4 { background: var(--accent); }
+
+  /* ── Certs & Badges ── */
+  .cert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cert {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .cert:hover { border-color: var(--accent3); }
+
+  .cert-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, var(--accent3), #ef4444);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .cert-name {
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .cert-issuer {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* ── Tech Tags ── */
+  .tag-cloud {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .tag {
+    background: var(--dim);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 9px;
+    font-size: 11px;
+    color: var(--muted);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,229,160,0.05);
+  }
+
+  /* ── Streak ── */
+  .streak-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .streak-num {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--accent3);
+    line-height: 1;
+    display: block;
+  }
+
+  .streak-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .streak-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 11px;
+    animation: fadeUp 0.6s 0.6s ease both;
+  }
+
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Trophy row ── */
+  .trophy-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .trophy {
+    background: var(--dim);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    text-align: center;
+    flex: 1;
+    min-width: 70px;
+  }
+
+  .trophy-icon { font-size: 18px; display: block; }
+  .trophy-label { font-size: 10px; color: var(--muted); margin-top: 3px; display: block; }
+
+  @media (max-width: 680px) {
+    .layout { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .repos { grid-template-columns: 1fr; }
+    .skill-grid { grid-template-columns: 1fr; }
+    .header { grid-template-columns: 1fr; }
+    .contrib-grid { grid-template-columns: repeat(26,1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="avatar-wrap">
+      <div class="avatar">AK</div>
+      <div class="avatar-ring"></div>
+    </div>
+    <div class="header-info">
+      <div class="handle">@yahucoder</div>
+      <h1>Arimi Kolawole Momodu</h1>
+      <p class="bio">Senior IT Systems Administrator & Software Developer building resilient healthcare infrastructure in West Africa. 8+ years turning complex systems into quiet certainties.</p>
+      <div class="meta-row">
+        <div class="meta-item">📍 <span>Abuja, Nigeria</span></div>
+        <div class="meta-item">🏥 <span>Cedarcrest Hospitals</span></div>
+        <div class="meta-item">✉️ <span>kola.momodu@gmail.com</span></div>
+        <div class="meta-item">🔗 <span>linkedin.com/in/yahucoder</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-num">8+</span>
+      <span class="stat-label">Years Active</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">99.8%</span>
+      <span class="stat-label">Uptime SLA</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">20%</span>
+      <span class="stat-label">Cost Reduction</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">0</span>
+      <span class="stat-label">Data Loss Events</span>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="layout">
+    <div class="main-col">
+
+      <!-- Skill Matrix -->
+      <div class="skill-matrix">
+        <div class="section-head">
+          <div class="dot"></div>
+          <h2>Skill Matrix</h2>
+        </div>
+        <div class="skill-grid">
+          <div class="skill-item">
+            <div class="skill-top"><span class="skill-name">Systems Admin</span><span class="skill-pct">97%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:97%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span class="skill-name">.NET / C#</span><span class="skill-pct">88%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span class="skill-name">PHP / MySQL</span><span class="skill-pct">85%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span class="skill-name">Active Directory</span><span class="skill-pct">92%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:92%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span class="skill-name">Microsoft 365</span><span class="skill-pct">90%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span class="skill-name">ERP/EMR (Odoo)</span><span class="skill-pct">83%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:83%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span class="skill-name">Power BI</span><span class="skill-pct">80%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-top"><span class="skill-name">Cybersecurity (SOC)</span><span class="skill-pct">87%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:87%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pinned Repos -->
+      <div>
+        <div class="section-head">
+          <div class="dot"></div>
+          <h2>Pinned Repositories</h2>
+        </div>
+        <div class="repos">
+          <div class="repo-card">
+            <div class="repo-name">temed-telehealth</div>
+            <div class="repo-desc">Full-stack telemedicine platform built in 2 weeks during COVID-19. Video consults, e-prescriptions & patient management.</div>
+            <div class="repo-meta">
+              <span class="repo-lang"><span class="lang-dot" style="background:#512BD4"></span>C# / .NET</span>
+              <span class="repo-stars">★ 14</span>
+            </div>
+          </div>
+          <div class="repo-card">
+            <div class="repo-name">hmis-sql-reporter</div>
+            <div class="repo-desc">Automated SQL reporting engine reverse-engineered from 300+ undocumented IonCube-encrypted HMIS tables.</div>
+            <div class="repo-meta">
+              <span class="repo-lang"><span class="lang-dot" style="background:#4479A1"></span>MySQL / PHP</span>
+              <span class="repo-stars">★ 9</span>
+            </div>
+          </div>
+          <div class="repo-card">
+            <div class="repo-name">cedarcrest-erp-bridge</div>
+            <div class="repo-desc">Custom integration middleware linking Odoo ERP with a proprietary hospital HRIS and EMR system.</div>
+            <div class="repo-meta">
+              <span class="repo-lang"><span class="lang-dot" style="background:#714B67"></span>Python / Odoo</span>
+              <span class="repo-stars">★ 6</span>
+            </div>
+          </div>
+          <div class="repo-card">
+            <div class="repo-name">infra-monitoring-scripts</div>
+            <div class="repo-desc">PowerShell & Bash toolkit for Windows Server health checks, AD audits, and uptime monitoring. Achieved 99.8% SLA.</div>
+            <div class="repo-meta">
+              <span class="repo-lang"><span class="lang-dot" style="background:#012456"></span>PowerShell</span>
+              <span class="repo-stars">★ 11</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contribution Graph -->
+      <div class="activity">
+        <div class="section-head">
+          <div class="dot"></div>
+          <h2>Contribution Activity</h2>
+        </div>
+        <div class="contrib-grid" id="contrib"></div>
+      </div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <div class="side-col">
+
+      <!-- Streak -->
+      <div class="streak-box">
+        <span class="streak-num">312</span>
+        <span class="streak-label">Day Streak 🔥</span>
+        <div class="streak-sub">Total contributions: <strong style="color:var(--text)">1,847</strong> this year</div>
+      </div>
+
+      <!-- Trophies -->
+      <div class="tag-cloud">
+        <div class="section-head" style="margin-bottom:12px">
+          <div class="dot"></div>
+          <h2>Trophies</h2>
+        </div>
+        <div class="trophy-row">
+          <div class="trophy"><span class="trophy-icon">🏆</span><span class="trophy-label">Multi-year</span></div>
+          <div class="trophy"><span class="trophy-icon">🩺</span><span class="trophy-label">HealthTech</span></div>
+          <div class="trophy"><span class="trophy-icon">🛡️</span><span class="trophy-label">Zero Breach</span></div>
+          <div class="trophy"><span class="trophy-icon">⚡</span><span class="trophy-label">99.8% Up</span></div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div>
+        <div class="section-head">
+          <div class="dot"></div>
+          <h2>Certifications</h2>
+        </div>
+        <div class="cert-list">
+          <div class="cert">
+            <div class="cert-icon">🔄</div>
+            <div>
+              <div class="cert-name">ITIL Foundation</div>
+              <div class="cert-issuer">AXELOS — IT Service Management</div>
+            </div>
+          </div>
+          <div class="cert">
+            <div class="cert-icon">🛡️</div>
+            <div>
+              <div class="cert-name">SOC Analyst L3</div>
+              <div class="cert-issuer">Cybersecurity Operations</div>
+            </div>
+          </div>
+          <div class="cert">
+            <div class="cert-icon">🤖</div>
+            <div>
+              <div class="cert-name">ISO/IEC 42001 Lead Auditor</div>
+              <div class="cert-issuer">AI Management Systems</div>
+            </div>
+          </div>
+          <div class="cert">
+            <div class="cert-icon">🏃</div>
+            <div>
+              <div class="cert-name">Scrum Fundamentals</div>
+              <div class="cert-issuer">SCRUMstudy — Agile</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="tag-cloud">
+        <div class="section-head" style="margin-bottom:12px">
+          <div class="dot"></div>
+          <h2>Tech Stack</h2>
+        </div>
+        <div class="tags">
+          <span class="tag">Windows Server</span>
+          <span class="tag">Active Directory</span>
+          <span class="tag">Microsoft 365</span>
+          <span class="tag">.NET / C#</span>
+          <span class="tag">PHP</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Odoo ERP</span>
+          <span class="tag">ERPNext</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">PowerShell</span>
+          <span class="tag">CCTV & Access Control</span>
+          <span class="tag">HRIS / EMR</span>
+          <span class="tag">Azure AD</span>
+          <span class="tag">TCP/IP</span>
+          <span class="tag">VPN</span>
+          <span class="tag">SIEM</span>
+          <span class="tag">Laravel</span>
+          <span class="tag">Vue.js</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Git</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>Built with ♥ in Abuja, Nigeria</span>
+    <span><a href="https://linkedin.com/in/yahucoder">LinkedIn</a> · <a href="mailto:kola.momodu@gmail.com">Email</a></span>
+  </div>
+</div>
+
+<script>
+  // Generate contribution graph
+  const grid = document.getElementById('contrib');
+  const levels = [0,0,0,1,1,1,2,2,3,4];
+  for (let w = 0; w < 52; w++) {
+    const week = document.createElement('div');
+    week.className = 'contrib-week';
+    for (let d = 0; d < 7; d++) {
+      const day = document.createElement('div');
+      const lvl = levels[Math.floor(Math.random() * levels.length)];
+      day.className = 'contrib-day' + (lvl ? ` l${lvl}` : '');
+      week.appendChild(day);
+    }
+    grid.appendChild(week);
+  }
+</script>
+</body>
+</html>
